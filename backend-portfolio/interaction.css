@@ -1,0 +1,23 @@
+.read-progress{position:fixed;z-index:12;inset:0 0 auto;height:3px;background:#8ac452;transform:scaleX(0);transform-origin:left;pointer-events:none}
+.wifi-lab{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 16px;padding:14px 16px 18px;border-top:1px solid #344e4c;color:#e5efea}
+.wifi-lab fieldset{margin:0;padding:0;border:0;min-width:0;grid-column:1/-1}
+.wifi-lab legend{font:600 .85rem/1.5 var(--mono);color:#cee1d7;margin-bottom:.45rem}
+.lab-options{display:flex;align-items:center;gap:6px}.lab-options label{display:flex;align-items:center;gap:6px;position:relative;cursor:pointer;padding:6px 12px;border:1px solid #668477;border-radius:20px;color:#d8e9df;font-size:.9rem}
+.lab-options input{margin:0;accent-color:#bce994}.lab-options label:has(:checked){background:#ceeeb0;border-color:#ceeeb0;color:#162b22}.lab-options label:focus-within{outline:2px solid #eed383;outline-offset:2px}
+.wifi-lab .route{display:none;grid-column:1/-1;line-height:1.45;font-size:.95rem;color:#d6e6dd}.route strong{color:#c4efa2}
+.wifi-lab:has(#cache-hit:checked) .hit,.wifi-lab:has(#cache-miss:checked) .miss{display:block}
+@supports not selector(:has(*)){.wifi-lab .route{display:block}.wifi-lab fieldset{display:none}}
+.college-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,6vw,95px);align-items:center}
+.college-layout h2{margin:6px 0 22px}.college-layout p:not(.meta){color:var(--muted);max-width:57ch;margin:10px 0}
+.college-layout .facts{display:flex;flex-wrap:wrap;gap:6px 16px;font:600 .86rem/1.5 var(--mono);margin:16px 0;color:#335446}
+.cert{display:block;border-radius:12px;background:#142b24;color:#f8fbf5;overflow:hidden;text-decoration:none}
+.cert img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.cert span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;font-weight:600}.cert small{font:400 .83rem/1.5 var(--mono);color:#c9e5b7}
+.certificate-dialog{width:min(900px,94vw);max-height:94vh;border:1px solid #60726a;border-radius:12px;padding:0;background:#112820;color:#fff}
+.certificate-dialog::backdrop{background:rgb(7 20 17 / .8)}.certificate-dialog img{max-height:75vh;object-fit:contain;width:100%;display:block}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}.dialog-head button{background:transparent;color:#fff;border:1px solid #91ac9b;border-radius:5px;padding:7px 12px;font:inherit;cursor:pointer}
+.motion-word{display:inline-block;font:inherit;letter-spacing:inherit}
+@media(prefers-reduced-motion:no-preference){.replaying .motion-word{animation:word-rise 850ms cubic-bezier(.2,.7,.2,1) var(--delay,0ms) backwards}.wifi-lab .route{animation:route-in .3s ease-out}.cert img{transition:filter .25s ease}.cert:hover img{filter:brightness(1.07)}}
+@keyframes word-rise{from{opacity:.08;transform:translateY(var(--enter-y,12px)) scale(.97)}to{opacity:1;transform:none}}
+@keyframes route-in{from{opacity:.5}to{opacity:1}}
+@media(max-width:780px){.college-layout{grid-template-columns:1fr}.college-layout .cert{max-width:560px}.navlinks{row-gap:8px}.systems{justify-self:start}}
+@media(max-width:500px){.navlinks{justify-content:flex-start;column-gap:14px}.navlinks a{font-size:.88rem}}
+@media print{.read-progress,.certificate-dialog,.lab-options{display:none!important}.motion-word{animation:none!important;opacity:1!important;transform:none!important}}
